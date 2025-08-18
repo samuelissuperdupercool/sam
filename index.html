@@ -1,201 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Samuel's Website</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background-color: #f5f5f5;
-            margin: 0;
-            padding: 0;
-        }
-
-        header {
-            background-color: #55618f;
-            color: white;
-            padding: 20px 0;
-        }
-
-        nav ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            gap: 40px;
-            background-color: #e0e0e0;
-            padding: 15px 0;
-        }
-
-        nav a {
-            color: #333;
-            text-decoration: none;
-            font-size: 18px;
-            font-weight: bold;
-        }
-
-        nav a:hover {
-            color: #007BFF;
-            text-decoration: underline;
-        }
-
-        main {
-            padding: 20px;
-        }
-
-        img {
-            margin: 20px 0;
-            border-radius: 10px;
-            width: 300px;
-            max-width: 90%;
-        }
-
-        section {
-            margin: 40px 0;
-        }
-
-        footer {
-            background-color: #333;
-            color: white;
-            padding: 15px 0;
-            font-size: 14px;
-        }
-
-        .contact-info {
-            line-height: 1.6;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Samuel's Website</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background-color: #f5f5f5; margin: 0; padding: 0;}
+    header { background-color: #55618f; color: white; padding: 20px 0; }
+    nav ul { list-style: none; padding: 0; margin: 0; display: flex; justify-content: center; gap: 40px; background-color: #e0e0e0; padding: 15px 0;}
+    nav a { color: #333; text-decoration: none; font-size: 18px; font-weight: bold;}
+    nav a:hover { color: #007BFF; text-decoration: underline;}
+    main { padding: 20px; }
+    img { margin: 20px 0; border-radius: 10px; width: 120px; max-width: 90%;}
+    .emoji-row { display: flex; justify-content: center; gap: 16px; margin-bottom: 15px;}
+    section { margin: 40px 0;}
+    footer { background-color: #333; color: white; padding: 15px 0; font-size: 14px;}
+    .was-here-message { margin-top: 30px; font-size: 1.2em; color: #222; min-height: 24px; }
+    #writeNameButton { padding: 10px 25px; font-size: 18px; border-radius: 6px; border: none; background: #55618f; color: #fff; cursor: pointer; margin-top: 15px;}
+    #writeNameButton:hover { background: #37405c;}
+  </style>
 </head>
 <body>
+  <header>
+    <h1>Welcome to Samuel's Website</h1>
+  </header>
 
-    <header>
-        <h1>Welcome to Samuel's Website</h1>
-    </header>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
 
-    <nav>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-        </ul>
-    </nav>
+  <main>
+    <section id="home">
+      <p>This website was created by Samuel and yes I'm cool 😎</p>
+      <a href="https://www.example.com" target="Test">Visit Example</a>
+      <div class="emoji-row">
+        <img src="https://th.bing.com/th/id/R.b38b01675cfd3ad80d3a8bd1201e04d1?rik=Pbk5pSgj3oDmag&pid=ImgRaw&r=0" alt="blue heart emoji">
+        <img src="https://i.kym-cdn.com/photos/images/facebook/002/355/550/219.png" alt="blue circle emoji">
+        <img src="https://cdn.prod.website-files.com/646218c67da47160c64a84d5/66e99db1f5c63f46f7415051_020.png" alt="smiling face with halo emoji">
+        <img src="https://th.bing.com/th/id/R.4dd5b5832ff0926f334c563ae6abc429?rik=QhgqdXO%2fNzAI%2fw&pid=ImgRaw&r=0" alt="water wave emoji">
+      </div>
+      <button id="writeNameButton">Write your name</button>
+      <div class="was-here-message" id="wasHereMsg"></div>
+    </section>
 
-    <main>
-        <section id="home">
-            <p>This website was created by Samuel and yes I'm cool 😎</p>
-            <a href="https://www.example.com" target="Test">Visit Example</a>
-            <div>
-                <img src="https://i.kym-cdn.com/photos/images/facebook/002/355/527/09d.png" alt="blue cute">
-            </div>
-        </section>
+    <section id="about">
+      <h2>About Me</h2>
+      <p>hi im sam and i made this it took 7 hours for me to learn</p>
+    </section>
+  </main>
 
-        <section id="about">
-            <h2>About Me</h2>
-            <p>hi im sam and i made this it took 7 hours for me to learn this but it 100 line of code so not lot</p>
-        </section>
+  <footer>
+    <p>© 2025 Samuel. All rights reserved. pls dont steal pls</p>
+  </footer>
+  <footer>
+    <p>hi everyone i sent this too and also ts is proof i made this for ppl like david</p>
+  </footer>
 
-            </div>
-        </section>
-    </main>
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
+    import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
 
-    <footer>
-        <p>© 2025 Samuel. All rights reserved. pls dont steal pls</p>
-    </footer>
-    <footer>
-        <p>hi everyone i sent this too and also ts is proof i made this for ppl like david</p>
-    </footer>
+    // Your Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyCTaIPWIazx1BDvEKET8b_I9GrFQ7oNeR4",
+      authDomain: "githb-96351.firebaseapp.com",
+      databaseURL: "https://githb-96351-default-rtdb.firebaseio.com",
+      projectId: "githb-96351",
+      storageBucket: "githb-96351.firebasestorage.app",
+      messagingSenderId: "77197161153",
+      appId: "1:77197161153:web:8c46dbda181c6b10759a40",
+      measurementId: "G-2EMYP6V9B0"
+    };
 
-</body>
-</html>
-<script>
-    // List of banned words
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // Basic slur filter (expand if needed)
     const bannedWords = [
-        "nigger", "cunt", "retard", "bitch"
+      "nigger",
+      "n1gger",
+      "ni**er",
+      "faggot",
+      "fa**ot",
+      "retard",
+      "retarded",
+      "cunt",
+      "kike",
+      "spic"
+      // (expand this list as needed; avoid using or displaying any of these words)
     ];
 
-    // CONFIGURATION
-    const JSONBIN_API_KEY = "$2a$10$WZqXWhDl/J9OhZ1LAjZYIel3xKIaIBfTWPJmc2P0F8W3C7zcDdlT6";
-    const JSONBIN_BIN_ID = "68a2e18d43b1c97be9215ef5";
-
-    const nameInput = document.getElementById('nameInput');
-    const addButton = document.getElementById('addButton');
-    const wasHereList = document.getElementById('wasHereList');
-    const errorMsg = document.getElementById('errorMsg');
-
-    let names = [];
-
     function containsSlur(name) {
-        return bannedWords.some(word => {
-            if (!word.trim()) return false;
-            const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const regex = new RegExp(`\\b${escaped}\\b`, 'i');
-            return regex.test(name);
-        });
+      return bannedWords.some(word => {
+        if (!word.trim()) return false;
+        const regex = new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+        return regex.test(name);
+      });
     }
 
-    async function loadNames() {
-        try {
-            const res = await fetch(`https://api.jsonbin.io/v3/b/${68a2e18d43b1c97be9215ef5}/latest`, {
-                headers: { 'X-Master-Key': $2a$10$WZqXWhDl/J9OhZ1LAjZYIel3xKIaIBfTWPJmc2P0F8W3C7zcDdlT6 }
-            });
-            const data = await res.json();
-            names = data.record.names || [];
-            renderNames();
-        } catch (e) {
-            names = [];
-            renderNames();
-        }
-    }
+    // Show the global "was here" message
+    const wasHereMsg = document.getElementById('wasHereMsg');
+    const nameRef = ref(db, 'wasHere/latest');
+    onValue(nameRef, (snapshot) => {
+      const val = snapshot.val();
+      if (val && val.name) {
+        wasHereMsg.innerHTML = `${escapeHtml(val.name)} was here`;
+      } else {
+        wasHereMsg.innerHTML = "";
+      }
+    });
 
-    async function saveNames() {
-        await fetch(`https://api.jsonbin.io/v3/b/${68a2e18d43b1c97be9215ef5}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-                "X-Master-Key": $2a$10$WZqXWhDl/J9OhZ1LAjZYIel3xKIaIBfTWPJmc2P0F8W3C7zcDdlT6
-            },
-            body: JSON.stringify({ names })
-        });
-    }
-
-    addButton.addEventListener('click', async () => {
-        const name = nameInput.value.trim();
-        errorMsg.textContent = "";
-        if (!name) return;
+    document.getElementById('writeNameButton').addEventListener('click', async function() {
+      let name = prompt("Enter your name:");
+      if (name && name.trim()) {
+        name = name.trim();
         if (containsSlur(name)) {
-            errorMsg.textContent = "That name contains a banned word.";
-            return;
+          alert("That name contains a banned word.");
+          return;
         }
-        names.push(name);
-        await saveNames();
-        renderNames();
-        nameInput.value = '';
-        nameInput.focus();
+        await set(nameRef, { name });
+      }
     });
 
-    nameInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-            addButton.click();
-        }
-    });
-
-    function renderNames() {
-        wasHereList.innerHTML = names.map(n => `<div>${escapeHtml(n)} was here</div>`).join('');
-    }
     function escapeHtml(str) {
-        return str.replace(/[&<>"']/g, function(m) {
-            return ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#039;'
-            })[m];
-        });
+      return str.replace(/[&<>"']/g, function(m) {
+        return ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#039;'
+        })[m];
+      });
     }
-    loadNames();
-    setInterval(loadNames, 10000);
-</script>
-
+  </script>
+</body>
+</html>
