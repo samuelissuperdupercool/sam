@@ -109,4 +109,93 @@
 
 </body>
 </html>
+<script>
+    // List of banned words
+    const bannedWords = [
+        "nigger", "cunt", "retard", "bitch"
+    ];
+
+    // CONFIGURATION
+    const JSONBIN_API_KEY = "$2a$10$WZqXWhDl/J9OhZ1LAjZYIel3xKIaIBfTWPJmc2P0F8W3C7zcDdlT6";
+    const JSONBIN_BIN_ID = "68a2e18d43b1c97be9215ef5";
+
+    const nameInput = document.getElementById('nameInput');
+    const addButton = document.getElementById('addButton');
+    const wasHereList = document.getElementById('wasHereList');
+    const errorMsg = document.getElementById('errorMsg');
+
+    let names = [];
+
+    function containsSlur(name) {
+        return bannedWords.some(word => {
+            if (!word.trim()) return false;
+            const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`\\b${escaped}\\b`, 'i');
+            return regex.test(name);
+        });
+    }
+
+    async function loadNames() {
+        try {
+            const res = await fetch(`https://api.jsonbin.io/v3/b/${68a2e18d43b1c97be9215ef5}/latest`, {
+                headers: { 'X-Master-Key': $2a$10$WZqXWhDl/J9OhZ1LAjZYIel3xKIaIBfTWPJmc2P0F8W3C7zcDdlT6 }
+            });
+            const data = await res.json();
+            names = data.record.names || [];
+            renderNames();
+        } catch (e) {
+            names = [];
+            renderNames();
+        }
+    }
+
+    async function saveNames() {
+        await fetch(`https://api.jsonbin.io/v3/b/${68a2e18d43b1c97be9215ef5}`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Master-Key": $2a$10$WZqXWhDl/J9OhZ1LAjZYIel3xKIaIBfTWPJmc2P0F8W3C7zcDdlT6
+            },
+            body: JSON.stringify({ names })
+        });
+    }
+
+    addButton.addEventListener('click', async () => {
+        const name = nameInput.value.trim();
+        errorMsg.textContent = "";
+        if (!name) return;
+        if (containsSlur(name)) {
+            errorMsg.textContent = "That name contains a banned word.";
+            return;
+        }
+        names.push(name);
+        await saveNames();
+        renderNames();
+        nameInput.value = '';
+        nameInput.focus();
+    });
+
+    nameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            addButton.click();
+        }
+    });
+
+    function renderNames() {
+        wasHereList.innerHTML = names.map(n => `<div>${escapeHtml(n)} was here</div>`).join('');
+    }
+    function escapeHtml(str) {
+        return str.replace(/[&<>"']/g, function(m) {
+            return ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            })[m];
+        });
+    }
+    loadNames();
+    setInterval(loadNames, 10000);
+</script>
 
